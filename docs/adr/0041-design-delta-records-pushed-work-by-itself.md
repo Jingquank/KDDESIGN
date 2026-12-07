@@ -1,6 +1,6 @@
 # design-delta records pushed work by itself, as text, and the Nudge commits it
 
-ADR 0008 let Round 1 stand without an answer because the user mostly looked and moved on. In practice KD stopped looking at all: the Kinds the agent sets are right, the Changelog is not read, and Approve on the Nudge is a key pressed for nothing. Meanwhile a background run took 26 minutes (ADR 0031), two thirds of it capturing stills for a page nobody opens, and the Nudge guessed when work had Settled by asking a small model to read ten messages.
+ADR 0008 let Round 1 stand without an answer because the user mostly looked and moved on. In practice the user stopped looking at all: the Kinds the agent sets are right, the Changelog is not read, and Approve on the Nudge is a key pressed for nothing. Meanwhile a background run took 26 minutes (ADR 0031), two thirds of it capturing stills for a page nobody opens, and the Nudge guessed when work had Settled by asking a small model to read ten messages.
 
 So a project can ask to be recorded passively. Its `Design deltas:` line says `(auto)`, written by `/design-delta` after one question in a hand run, and from then on:
 

@@ -2,7 +2,7 @@
 
 The Nudge records what lies between a Baseline and the pushed commit (ADR 0044). The Baseline is the branch's newest Delta's After, else where the branch left the default branch. On the default branch with no Delta yet there is neither, and the Nudge used where the session started.
 
-That place was held in the module's memory, and it is read again whenever a session starts: a new session, a `/clear`, a reload of the mod. After any of them the Baseline was the pushed commit itself, so there was nothing between the two. KD committed and pushed on `main`, came back the next day, ran `/nudge` and was told there was nothing to ask. A project with no Delta could only get its first one from the Nudge if the session was opened before the commit and never cleared before the push.
+That place was held in the module's memory, and it is read again whenever a session starts: a new session, a `/clear`, a reload of the mod. After any of them the Baseline was the pushed commit itself, so there was nothing between the two. The user committed and pushed on `main`, came back the next day, ran `/nudge` and was told there was nothing to ask. A project with no Delta could only get its first one from the Nudge if the session was opened before the commit and never cleared before the push.
 
 So on the default branch, until a Delta names a Baseline:
 

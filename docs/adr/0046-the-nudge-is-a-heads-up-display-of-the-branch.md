@@ -2,7 +2,7 @@
 
 The Nudge's band was built for a question and a progress bar: a red rule with the skill's name, a line of what had Settled, three keys, and during a run a block bar creeping through five milestones. ADR 0041 to 0045 took most of its jobs away. Nothing is guessed any more, a run needs no watching, a Changelog needs no approval, and what the user actually wants to know has changed: what was pushed and is being recorded, how close the next Design Lessons Review is, whether the pages were saved, and whether this session or another is doing the recording.
 
-KD prototyped eleven ways to redraw it, kept the one that drew the branch as a timeline, took that through six further versions, and tested the last four on a cell-exact terminal at six widths in two languages. The pick:
+Eleven ways to redraw it were prototyped. The one that drew the branch as a timeline was kept, taken through six further versions, and the last four were tested on a cell-exact terminal at six widths in two languages. The pick:
 
 - **The branch is a strip.** Solid blocks are the Deltas recorded since the last Review (the newest carries its title), ticks are the commits in the pushed range, `▲ now` ends it. A run under way is a red block growing over the commits with a shine travelling through it; a refused or broken start is a `╳` where it stopped; a Review is five blocks under one bracket.
 - **Readouts sit at fixed places around it**, inside corner brackets: the branch and range top left, a countdown to the Review top right (two-row block digits from 80 columns), the pages with `B` and `A` marks bottom left, the claim bottom right.

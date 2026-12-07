@@ -32,7 +32,7 @@ function build(out) {
     name: full.name,
     displayName: full.displayName,
     version: full.version,
-    description: `KD's design skills (${SKILLS.join(', ')}): prototype wide on one Artifact page, raise or lower a prototype's fidelity, whip sloppy UI back into line, and break a fresh UI the way the craziest real user would.`,
+    description: `Design skills (${SKILLS.join(', ')}): prototype wide on one Artifact page, raise or lower a prototype's fidelity, whip sloppy UI back into line, and break a fresh UI the way the craziest real user would.`,
     author: full.author,
     license: full.license,
     icon: './.claude-plugin/icon.png',

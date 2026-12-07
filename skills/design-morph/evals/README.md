@@ -68,12 +68,11 @@ alone with an AAC track whose sound starts at the first cue.
 
 ## Which lessons still do work
 
-Benji Taylor found, while building Stageshow, that some rules quietly stop doing anything as models
-improve. A lesson marked **(check)** is guarded by the checker whatever its prose says; the prose
+Some rules stop doing anything as models improve. A lesson marked **(check)** is guarded by the checker whatever its prose says; the prose
 only saves fix rounds. When a new model ships, drop one such lesson from a copy of LESSONS.md and
 run `--plan` three times with that copy on a product already filmed. If the checker's run never
 reports that lesson's kind (leftover for lesson 1, overlap for 3 and 5, and so on), the model keeps
-it on its own: list it for KD as a candidate to cut down to its check, with the runs. A lesson with
+it on its own: list it for the maintainer as a candidate to cut down to its check, with the runs. A lesson with
 no check has no guard but the visual pass and the reviewer, so none is cut on this evidence.
 
 ## Plan run

@@ -1,6 +1,6 @@
 # Nobody reviews a Design Changelog: one page form, no Notes, no Final
 
-ADR 0008 kept the review as an option: Round 1 let the user change a Kind and write Notes, pasting them back made the page Final, and no answer left Round 1 standing. ADR 0041 said why even the option is dead weight (KD does not open the page, the Kinds are right, Approve is a key pressed for nothing) and removed it from passive runs. A hand run still carried all of it: two page forms, an edit bar, browser storage, a paste format, a step 8, a `Review:` line, and two keys on the Nudge.
+ADR 0008 kept the review as an option: Round 1 let the user change a Kind and write Notes, pasting them back made the page Final, and no answer left Round 1 standing. ADR 0041 said why even the option is dead weight (the user does not open the page, the Kinds are right, Approve is a key pressed for nothing) and removed it from passive runs. A hand run still carried all of it: two page forms, an edit bar, browser storage, a paste format, a step 8, a `Review:` line, and two keys on the Nudge.
 
 So it goes everywhere:
 

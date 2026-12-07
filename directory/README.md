@@ -1,6 +1,6 @@
 # KDDESIGN
 
-KD's design skills for coding agents. Four skills that help you explore a design wide, bring it closer to the real product, keep it tidy, and find where it breaks.
+Design skills for coding agents. Four skills that help you explore a design wide, bring it closer to the real product, keep it tidy, and find where it breaks.
 
 ## The skills
 

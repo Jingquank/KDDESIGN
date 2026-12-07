@@ -1,6 +1,6 @@
 # Several sessions on one branch are recorded as one push
 
-KD often has several Claude Code sessions editing the same branch and then commits and pushes everything from one of them. The passive run was built with one session in mind, and three things went wrong with more:
+A user often has several Claude Code sessions editing the same branch and then commits and pushes everything from one of them. The passive run was built with one session in mind, and three things went wrong with more:
 
 - **Every open session saw the same push.** Each has its own copy of the mod, and each found pushed, unrecorded UI work at its next look. With `(auto)` that is one background run per session and as many Deltas; without it, the same question in every band.
 - **Only the first edit got a Before.** A page was saved before the first UI edit since the Baseline, and only while no UI file differed from it. The second session's first edit met a tree the first session had already changed, so its page was never saved; the same held for a second page in one session.

@@ -187,7 +187,7 @@ function prepareAct(data) {
 /* ---------- timing ---------- */
 // fractions of a group window per role: exits leave first, moves travel, entries settle last
 const ROLE_WIN = { exit: [0, 0.3], move: [0.2, 0.92], enter: [0.6, 1] };
-const STAGGER_MS = 60, STAGGER_MIN = 40;   // ms between items in reading order (Stageshow's 40 to 80)
+const STAGGER_MS = 60, STAGGER_MIN = 40;   // ms between items in reading order (40 to 80 reads well)
 function planAct(act) {
   act.notes = [];
   // one timed slot per stretch of an element's path: its waypoints (via, via2, each a move in its

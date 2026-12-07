@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/title.svg" alt="KDDESIGN" width="640"></h1>
 
-<p align="center">KD's design skills for coding agents.</p>
+<p align="center">Design skills for coding agents.</p>
 
 Three skills turn what you ship into design rules your agents follow. `/crazy-prototype` explores, `/design-delta` records what actually shipped and why, and `/design-lessons` turns the lessons that keep coming back into rules, once you agree. The rules then feed back into every record that follows. Four more stand outside the loop. `/whip-it`: run it when an agent's design has gone sloppy, and it fixes the changes by seventeen fixed rules on the spot. `/break-it`: run it on a surface you just built, and it tries everything the craziest real person would, then hands what broke to `/crazy-prototype`. `/design-morph`: run it on a redesign, and it turns old pages into new ones as a film, element by element. `/iterate-it`: run it on a prototype, and it makes it more real with the project's own design system, components and media, or, told to lower it, more abstract as faux UI.
 
