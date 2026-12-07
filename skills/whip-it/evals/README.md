@@ -52,8 +52,7 @@ case. Append to `private/results.md` (gitignored):
 
 ## Which rules still do work
 
-Benji Taylor found, while building Stageshow, that some rules quietly stop doing anything as models
-improve, while others go on mattering. When a new model ships, take each rule in turn: delete its
+Some rules stop doing anything as models improve, while others go on mattering. When a new model ships, take each rule in turn: delete its
 paragraph from a copy of SKILL.md (keep the other numbers), point a fresh context at that copy, and
 run that rule's case three times. A rule whose case passes all three times without it is one the
 model now keeps on its own: list it for KD as a candidate to cut, with the runs. Never cut one

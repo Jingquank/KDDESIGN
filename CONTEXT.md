@@ -105,7 +105,7 @@ _Avoid_: Notes, Pick sheet, decisions
 ### whip-it
 
 **Whip rules**:
-The seventeen fixed rules `/whip-it` checks UI changes against and fixes them by, in its SKILL.md. Rules 1 to 9 are KD's sentences kept word for word, each followed by why it holds and a Bad and a Good example. Rules 10 to 17 are one per smell of birep's "LLM UI Smells", in the skill's own words, each with the cause that makes models produce it and a Bad and a Good example (ADR 0050). They are not Design rules: the whip never reads those, and `/design-lessons` never writes these.
+The seventeen fixed rules `/whip-it` checks UI changes against and fixes them by, in its SKILL.md, each with why it holds and a Bad and a Good example; rules 10 to 17 name the patterns model-made UI falls back on. They are not Design rules: the whip never reads those, and `/design-lessons` never writes these.
 _Avoid_: rules, Design rules, guidelines, checklist
 
 ### break-it
