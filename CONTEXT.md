@@ -31,7 +31,7 @@ One published state of the page. Round 1 is the first published set of Ideas; ea
 _Avoid_: version, iteration, revision
 
 **Gate**:
-The opening question of a run: grill-me, grill-with-docs, or skip straight to building.
+The opening question of a run: grill-me, grill-with-docs, or skip straight to building. Asked only when a grill is recommended; a recommended skip builds without asking.
 _Avoid_: intake, kickoff, onboarding
 
 ### design-delta

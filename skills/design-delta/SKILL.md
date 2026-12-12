@@ -113,13 +113,11 @@ In the plan's `delta.json`, each existing side's `src` holds the planned still p
 
 Capture stills for every side that exists, then pick each Change's Change fidelity down the ladder in [FIDELITY.md](FIDELITY.md) and add frames only where it says. Carriers live in the scratchpad folder `<scratchpad>/design-delta/<folder>/`, never in the project. Capture opens a browser, so it starts with the browser question (step 6's rule).
 
-**Capturers.** Capture is most of a run's time (ADR 0031), one Change after another, so with 4 or more Changes to capture it is split across **capturers**, subagents that each take stills of a few Changes at once. You keep everything that needs the whole run: the worktrees, each state running once on its own port (FIDELITY.md, Getting the Baseline running), the browser, the frames and every recapture. Then:
+**Capturing in parallel.** Capture is most of a run's time (ADR 0031), one Change after another, so subagents can take the stills of batches of Changes at once. A few Changes, or a native app (one simulator), capture faster by your own hand than through briefs. Delegation is yours to judge. When you split the capture, you keep everything that needs the whole run: the worktrees, each state running once on its own port (FIDELITY.md, Getting the Baseline running), the browser, the frames and every recapture. Then:
 
-1. Cut the Changes into batches in screen order, 3 to 5 Changes each, at most 4 batches; a Change is never split. Open one tab per batch in the chosen browser (in Ego, one task space holding one Page per batch; elsewhere, one tab each), and keep a tab of your own.
-2. Start every capturer in one message with the Agent tool, each with only its brief: its tab (and the task space id), each state's URL, and per Change its id, title, `desc`, the surface's selector, the state to force, theme and widths; the font families for `ready.js`; the absolute paths of [viewer/ready.js](viewer/ready.js), `<skill>/viewer/still.py` and the carrier folder; and FIDELITY.md, Screenshot, steps 3 and 4, word for word. Its rules: work only in its own tab and never close it; never start a server, install, build, edit the project, write `delta.json` or publish; answer per side with the still paths, the `ready.js` status and its `reasons`.
+1. Cut the Changes into batches in screen order; a Change is never split. Open one tab per batch in the chosen browser (in Ego, one task space holding one Page per batch; elsewhere, one tab each), and keep a tab of your own.
+2. Start every subagent in one message with the Agent tool, each with only its brief: its tab (and the task space id), each state's URL, and per Change its id, title, `desc`, the surface's selector, the state to force, theme and widths; the font families for `ready.js`; the absolute paths of [viewer/ready.js](viewer/ready.js), `<skill>/viewer/still.py` and the carrier folder; and FIDELITY.md, Screenshot, steps 3 and 4, word for word. Its rules: work only in its own tab and never close it; never start a server, install, build, edit the project, write `delta.json` or publish; answer per side with the still paths, the `ready.js` status and its `reasons`.
 3. While they capture, build the frames of Rebuilt and Real Changes in your own tab. Read every still they return before the fresh eye; a missing or wrong side is yours to recapture.
-
-Fewer than 4 Changes, no Agent tool, or a native app (one simulator): capture them yourself, one after another.
 
 **The fresh eye.** You know what each Change is, so you will see it in any still; someone who knows only what the page will say may not. The stills also become the Bad and Good examples of the rules `/design-lessons` drafts, so a still that misses its Change teaches the wrong thing. Once the stills are taken, start one reviewer with the Agent tool and give it, for every Change, its title, its `desc` and its stills at the widest width, and nothing else: not the diff, the commits, the files, the transcripts or this conversation. Its brief:
 
@@ -127,7 +125,7 @@ Fewer than 4 Changes, no Agent tool, or a native app (one simulator): capture th
 
 Every "not found" is a still or a description that is wrong: recapture that side (the state forced, the crop, the width, the right build) or rewrite `desc` to say what the stills show, once. What is still not found goes to the hand-over (step 7) in the reviewer's words. With `--background` there may be no Agent tool; then answer the same brief yourself from the stills alone, and say in `note` that the eye was not fresh.
 
-Completion: every capturer has answered and its tab is closed, every side that exists has a still per width, every Rebuilt or Real Change has a frame on each side that responds, each Change's Change fidelity is in `delta.json`, and the reviewer has found every Change or its misses wait for the hand-over.
+Completion: every subagent has answered and its tab is closed, every side that exists has a still per width, every Rebuilt or Real Change has a frame on each side that responds, each Change's Change fidelity is in `delta.json`, and the reviewer has found every Change or its misses wait for the hand-over.
 
 ## 5. Build and publish
 
@@ -141,23 +139,17 @@ Artifacts serve only web types: rename or convert anything else before publishin
 
 Completion: the Artifact is published and `delta.json` holds its URL.
 
-## 6. Browser check
+## 6. Live check
 
-Before the first browser tool call, use the browser the user's own rules name for this session; when they name none, ask once with `AskUserQuestion`, offering the browser tools this session has. With `--background`, do not ask: use the browser their rules name, else any browser tool this session has, in a tab of your own. If the browser window is minimized, restore it (with CDP, `Browser.setWindowBounds` with `windowState: "normal"`) before screenshots or clicks. On the live URL:
+The viewer is fixed code and `validate.py` has checked the data, so the live page is checked only for what depends on the published files (ADR 0052). Before the first browser tool call, use the browser the user's own rules name for this session; when they name none, ask once with `AskUserQuestion`, offering the browser tools this session has. With `--background`, do not ask: use the browser their rules name, else any browser tool this session has, in a tab of your own. If the browser window is minimized, restore it (with CDP, `Browser.setWindowBounds` with `windowState: "normal"`) before screenshots or clicks. On the live URL, every Before and After shows content, not a placeholder or a broken image, and every frame responds to the hover, click or drag its `fidelityNote` names. Fix what fails, republish to the same path, and check it again once.
 
-1. Screenshot the page top and every Change at desktop width; the top and one Change at 390px.
-2. Every Before and After shows content, not a placeholder or a broken image; every frame responds to the hover, click or drag its `fidelityNote` names.
-3. Flip one Change's width; flip the theme when present.
-4. Press the **New** count, then **Fix**, then **All**: only Changes of that Kind stay, and All brings every one back.
-5. Fix every fault, republish to the same path, re-check what failed. One fix pass.
-
-Completion: every item passed, or you report which did not and why.
+Completion: both hold, or you report which did not and why.
 
 ## 7. Write the Delta and hand over
 
 The run ends at the hand-over and nobody is asked to review it, so everything that lasts is written now.
 
-1. Write the **Delta** (PAGE.md) to `<Deltas folder>/<folder>.md` in the project, after the ignored-folder check (PAGE.md, Where Deltas live): text only. Its Why, Repeat and Avoid come from the transcripts read in step 3 and the commit messages, each with its source; a line with no source is `—`. Check every Change's After against the design rules and add a `Breaks:` line for each Rule it breaks. Write files; never commit.
+1. Write the **Delta** (PAGE.md) to `<Deltas folder>/<folder>.md` in the project, after the ignored-folder check (PAGE.md, Where Deltas live): text only. Its Why, Repeat and Avoid come from the transcripts read in step 3 and the commit messages, each with its source; a line with no source is `—`. Check every Change's After against the design rules and add a `Breaks:` line for each Rule it breaks. Write files; never commit: the user commits the Delta with the work it records, and only the Nudge commits one, on the user's key press or `(auto)` mark (ADR 0044).
 2. Append one row to `<skill>/evals/private/usage.md` (gitignored: rows name projects; start it from the header in `evals/usage.md`) with `corrections` = 0:
 
    ```

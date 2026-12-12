@@ -52,7 +52,7 @@ Who edits `SKILL.md`, `FIDELITY.md` or `PAGE.md` does not read `private/holdout.
 
 ## 3. Carrying (a full run, an hour, browser)
 
-Run `/design-delta --range <range>` on the carrying fixture end to end. Count files and MB from the published `files` list, the operable Changes, and the browser check items passed, and compare with `baseline_run` and `budget`. Only the first attempt counts.
+Run `/design-delta --range <range>` on the carrying fixture end to end. Count files and MB from the published `files` list, the operable Changes, and the live check items passed (SKILL.md step 6), and compare with `baseline_run` and `budget`. Only the first attempt counts.
 
 ## 4. Real use (automatic)
 

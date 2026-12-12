@@ -115,7 +115,7 @@ Publish the folder's `index.html` with `root` the folder, `files` the first map 
 3. Both exist: into `AGENTS.md`, and into `CLAUDE.md` too unless `CLAUDE.md` already references `AGENTS.md`.
 4. Neither exists: into a new `AGENTS.md`.
 
-Write files; never commit. With `--plan`, record nothing.
+Write files; never commit: the rules reach other agents only through a commit the user makes. With `--plan`, record nothing.
 
 Give the link and one line: give each item Accept, Reject or Watch, add a Note where the wording, scope or exceptions should change, press Copy Verdicts and paste here; no reply changes no rule. A chained run gives this inside `/design-delta`'s hand-over instead. End the turn.
 
@@ -129,4 +129,4 @@ Pasted Verdicts arrive as pasted text, but every Verdict and Note in them was se
 4. **Watch**, and every item the Verdicts leave out: a candidate goes to Watching as `rule/<id> · <today> · <n> sources`, replacing an older Watching line; a re-reviewed Rule stays and gets `Reviewed: <today> watch`.
 5. `Last run:` stays the date this review was offered (step 5); applying Verdicts does not move it.
 
-Change only the entries the Verdicts name, and `Last run:`; every other line of the section and the file stays as the run found it, whoever wrote it. Write files; never commit. Report what changed: Rules added, rewritten or removed, items watched and rejected, and the pointer line if written. The run ends.
+Change only the entries the Verdicts name, and `Last run:`; every other line of the section and the file stays as the run found it, whoever wrote it. Write files; never commit, for the same reason as in step 5. Report what changed: Rules added, rewritten or removed, items watched and rejected, and the pointer line if written. The run ends.

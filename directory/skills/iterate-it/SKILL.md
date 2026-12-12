@@ -48,11 +48,9 @@ Either way, the result has to work: every part renders, keeps its layout at its 
 
 ## Many Ideas in parallel
 
-With 6 or more Ideas in scope, split the work. Read the sources once yourself and write a source sheet to the scratchpad: the token values, the inlined component markup and styles, the icons, the fonts and the media chosen, or on Lower the palette's grays and each Idea's focus. Agents that each read the repo on their own would pick different sources and the page would stop reading as one product.
+With many Ideas in scope, subagents can rewrite them at once; with a few, or a single prototype, the briefs cost more than they save, so do the work yourself. Delegation is yours to judge. When you split the work, read the sources once yourself and write a source sheet to the scratchpad: the token values, the inlined component markup and styles, the icons, the fonts and the media chosen, or on Lower the palette's grays and each Idea's focus. Agents that each read the repo on their own would pick different sources and the page would stop reading as one product.
 
-Then start subagents in one message with the Agent tool, 2 to 4 Ideas each. Each gets the direction, the source sheet, its Ideas' current markup, the section for its direction (Raise or Lower) and the floor. It writes one fragment file per Idea to the scratchpad, every CSS rule and script scoped to `#idea-N`. It never touches the page around its Ideas and never publishes. Wait until every subagent has reported back (they run in the background, so starting them does not end the turn), then drop each fragment into place, reshape the page if it calls for it, and publish.
-
-Fewer Ideas, a single prototype, or no Agent tool: do the work yourself.
+Then start subagents in one message with the Agent tool, each with a share of the Ideas. Each gets the direction, the source sheet, its Ideas' current markup, the section for its direction (Raise or Lower) and the floor. It writes one fragment file per Idea to the scratchpad, every CSS rule and script scoped to `#idea-N`. It never touches the page around its Ideas and never publishes. Wait until every subagent has reported back (they run in the background, so starting them does not end the turn), then drop each fragment into place, reshape the page if it calls for it, and publish.
 
 ## Publish and hand over
 

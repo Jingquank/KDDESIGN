@@ -18,15 +18,13 @@ Artifact pages published in scope count too: fix them in the same file and redep
 
 Fix only the elements the changes added or changed. A violation in an older element on a surface the changes touched goes into the hand-over as a finding, unfixed.
 
-Read code, and any screenshot of a surface in scope the conversation already holds; open no browser. Use the fifteen rules alone, never the project's design rules; rules 2, 12 and 14 compare against what the codebase already has (its controls, accent, icon set and type). An accessible name (`aria-label` and the like) is text like any other: it is not added unless asked for.
+Read code, and any screenshot of a surface in scope the conversation already holds; open no browser, since every rule can be checked in the code (rule 9 says how). Use the fifteen rules alone, never the project's design rules; rules 2, 12 and 14 compare against what the codebase already has (its controls, accent, icon set and type). An accessible name (`aria-label` and the like) is text like any other: it is not added unless asked for.
 
-## Checkers
+## Reading in parallel
 
-With 20 or more changed files in scope, split the reading across **checkers**: up to 4 read-only subagents of 5 to 10 files each, a surface's files kept together. Fixes stay with you, since two agents editing one file undo each other's work.
+On a branch that touched many files, reading is most of the run and each file is held against the rules on its own, so subagents can share the reading (ADR 0035). On a few files a brief costs more than it saves: read them yourself. Delegation is yours to judge; what holds either way is that every fix stays with you, since two agents editing one file undo each other's work.
 
-Start every checker in one message with the Agent tool. Its brief, word for word: its files and the hunks the changes made in them, the sections "Why models make slop" and "The rules", and the two paragraphs from "Fix only the elements". A checker edits nothing, may read any file to find what rules 2, 12 and 14 compare against, and answers per violation with file and line, the element, the rule number, what breaks it, whether the element is new or older, and the fix it would make. Check each answer against the code before you fix it. Rule 2 across batches is yours: two new controls in different batches that do the same job.
-
-Fewer than 20 files, or no Agent tool: read them yourself.
+A subagent you start gets the files of whole surfaces, the hunks the changes made in them, the sections "Why models make slop" and "The rules", and the two paragraphs from "Fix only the elements". It edits nothing, may read any file to find what rules 2, 12 and 14 compare against, and answers per violation with file and line, the element, the rule number, what breaks it, whether the element is new or older, and the fix it would make. You read each spot when you fix it. Rule 2 across subagents is yours: two new controls read by different subagents that do the same job.
 
 ## Snapshot
 
@@ -76,4 +74,4 @@ Every animation, gradient, border, blur, glow and badge must communicate a state
 
 ## Hand-over
 
-One list in the conversation, in the user's language: each fix as where, what changed, and the rule number it answers; then the findings left unfixed, with their rule numbers. End with the undo: `git restore --source <hash> -- <files>` (`git restore -- <files>` when the snapshot is `HEAD`), and the copies for untracked files. Then end the turn. Do not commit.
+One list in the conversation, in the user's language: each fix as where, what changed, and the rule number it answers; then the findings left unfixed, with their rule numbers. End with the undo: `git restore --source <hash> -- <files>` (`git restore -- <files>` when the snapshot is `HEAD`), and the copies for untracked files. Then end the turn. Do not commit: the user reads the list and keeps or undoes each fix before any of it enters history.

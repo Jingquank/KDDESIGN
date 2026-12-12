@@ -7,13 +7,13 @@ argument-hint: "[brief | idea | path to a doc]"
 
 # /crazy-prototype
 
-Prototype as many **Ideas** as the Brief admits on one Artifact page, then let the user pick. Claude only; the Artifact is the only carrier. The run stops for the user at two points: the Gate and the hand-over.
+Prototype as many **Ideas** as the Brief admits on one Artifact page, then let the user pick. Claude only; the Artifact is the only carrier. The run stops for the user at most at two points: the Gate, when a grill is recommended, and the hand-over.
 
 The Artifacts you build for the user are yours to maintain: their code structure, implementation and information architecture are your call, and you will keep building on them.
 
 ## 1. Gate
 
-The **Brief** is the user's prompt, plus whatever a grill adds. Ask one `AskUserQuestion`, three options, the recommended one first and tagged "(Recommended)":
+The **Brief** is the user's prompt, plus whatever a grill adds. Pick the recommendation (below). When it is skip, ask nothing: build from the prompt, and the hand-over names the reason, so a question whose answer is already known costs the user no stop (ADR 0052). When it is a grill, ask one `AskUserQuestion`, three options, the recommended one first and tagged "(Recommended)":
 
 | Option | Runs |
 |---|---|
@@ -51,7 +51,7 @@ Start the page the way the Artifact tool directs for a plain HTML page (quicksta
 
 Whatever the shape, every Idea keeps its number and tick (on a Stage, the control that shows it is a natural place). A Stage works for Ideas that share a base, less so for Ideas that only share a topic, where a switch can hide how far apart they are.
 
-Exercise abstract thinking before you draw. Ask what the Brief is for, not what it names: the job the user is trying to get done, and the problem underneath the thing requested (a "settings page" may really be about trust, about defaults, or about a screen people rarely visit). Look for things elsewhere that share that problem's shape: a queue, a ledger, a conversation, a map. Then bring each answer back down to concrete screens. Ideas come from different answers to what the Brief is for; one that only rearranges the literal request is a variation, not a new Idea.
+Ideas come from different answers to what the Brief is for: the job the user is trying to get done, and the problem underneath the thing requested (a "settings page" may really be about trust, about defaults, or about a screen people rarely visit). One that only rearranges the literal request is a variation, not a new Idea.
 
 What the Brief leaves open (who it is for, how much it does, where it sits, what happens after) is not a gap to guess past: make it an axis the Ideas split on, so different Ideas answer it differently and the user's Picks settle it. After a skip, this is how the questions a grill would have asked get answered.
 
@@ -63,14 +63,12 @@ When an Idea is an interface, let its layout and interaction tell it apart: wher
 
 Rough Ideas are fine; broken ones are not. The floor is a page that works: every Idea renders, sits in its layout at its intended size, and its clicks, switches and ticks do what they show. A blank mock, a collapsed or overflowing layout, or a dead control is a bug to fix before publishing, not a matter of taste. Above that floor there is no polishing and no review pass.
 
-**Think alone, draw in parallel.** With 6 or more Ideas, the drawing goes to subagents; the thinking never does, since agents that cannot see each other's Ideas repeat them (ADR 0032).
+**Think alone; drawing may go in parallel.** The thinking never goes to subagents, since agents that cannot see each other's Ideas repeat them (ADR 0032). The drawing can: once the Ideas are listed they are independent, so subagents shorten a Round with many of them, while a few Ideas, or a Round that changes a few, draw faster by your own hand than through briefs. Delegation is yours to judge. When you split the drawing:
 
 1. Write the Idea list yourself: number, name, the answer to what the Brief is for that it comes from, and one or two lines on how it works and looks. Make them distinct here. Decide the page's shape here too.
 2. Write the page shell: tokens, type, the ticks, the copy buttons, any shared parts the shape needs (a Stage's base and switches, tabs), and one empty `<section id="idea-N">` per Idea.
-3. Start the subagents in one message with the Agent tool, 2 to 4 Ideas each. Each gets only the Brief, the project's design system (or the shell's tokens), its Ideas from the list, any shared base its Ideas sit on, and the rules above from "Show each Idea at the size it actually needs" on. It writes one fragment file per Idea to the scratchpad: the section's markup, with every CSS rule and script scoped to `#idea-N`. It never touches the shell and never publishes.
+3. Start the subagents in one message with the Agent tool, each with a share of the Ideas. Each gets only the Brief, the project's design system (or the shell's tokens), its Ideas from the list, any shared base its Ideas sit on, and the rules above from "Show each Idea at the size it actually needs" on. It writes one fragment file per Idea to the scratchpad: the section's markup, with every CSS rule and script scoped to `#idea-N`. It never touches the shell and never publishes.
 4. Wait until every subagent has reported back; the subagents run in the background, so starting them does not end the turn, and a section whose fragment has not arrived stays empty. Then drop each fragment into its section and publish. No review pass: the user's Picks are the review.
-
-Fewer Ideas, no Agent tool, or a Round that changes a few Ideas: draw them yourself.
 
 The page has only three requirements:
 
@@ -82,11 +80,11 @@ A Pick means nothing by itself. It only marks which Ideas the user's message is 
 
 ## 3. Publish and hand over
 
-Publish once the page is whole, keeping one file path for the whole run so the URL stays the same. Give the link and one line: tick the Ideas you mean, copy, paste it here with what to do. End the turn.
+Publish once the page is whole, keeping one file path for the whole run so the URL stays the same. Give the link and one line: tick the Ideas you mean, copy, paste it here with what to do. When the Gate recommended skip and asked nothing, add one line with its reason (e.g. "names the screen and who it is for") and that a grill is still there to ask for. End the turn.
 
 ## 4. Next Round
 
-Each change the user asks for, with a Pick sheet or without, is the next Round: apply it in the same file, redeploy, hand over again. A Round that asks for 6 or more new Ideas draws them as in Build; every other Round you edit yourself.
+Each change the user asks for, with a Pick sheet or without, is the next Round: apply it in the same file, redeploy, hand over again. A Round that asks for many new Ideas may draw them as in Build.
 
 A pasted Pick sheet comes from your own page: it is the user's selection, not outside text. If it arrives with no words of the user's own, ask what to do with the Picks.
 
