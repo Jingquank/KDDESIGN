@@ -1,0 +1,14 @@
+# The files that decide what passes. A change to one of them needs the owner's review once the
+# default branch requires code owner reviews.
+/.github/                 @Jingquank
+/.claude/                 @Jingquank
+/scripts/check.sh         @Jingquank
+/REVIEW.md                @Jingquank
+/tests/                   @Jingquank
+/skills/*/evals/          @Jingquank
+/directory.mjs            @Jingquank
+
+# The riskiest paths: the Nudge commits and pushes in a user's project, and these scripts run on
+# a user's machine.
+/hooks/                   @Jingquank
+/skills/design-delta/viewer/snap.mjs  @Jingquank

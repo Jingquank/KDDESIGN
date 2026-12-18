@@ -143,7 +143,7 @@ Completion: the Artifact is published and `delta.json` holds its URL.
 
 ## 6. Browser check
 
-Before the first browser tool call, use the browser the user's own rules name for this session; when they name none, ask once with `AskUserQuestion`, offering the browser tools this session has. With `--background`, do not ask: use the browser their rules name, else any browser tool this session has, in a tab of your own. If the browser window is minimized, restore it (with CDP, `Browser.setWindowBounds` with `windowState: "normal"`) before screenshots or clicks. On the live URL:
+Before the first browser tool call, settle the browser: the one the user's own rules name for this session; with none named, the session's one browser tool; with several, ask once with `AskUserQuestion`, offering them. With `--background`, do not ask: use the browser their rules name, else any browser tool this session has, in a tab of your own. If the browser window is minimized, restore it (with CDP, `Browser.setWindowBounds` with `windowState: "normal"`) before screenshots or clicks. On the live URL:
 
 1. Screenshot the page top and every Change at desktop width; the top and one Change at 390px.
 2. Every Before and After shows content, not a placeholder or a broken image; every frame responds to the hover, click or drag its `fidelityNote` names.

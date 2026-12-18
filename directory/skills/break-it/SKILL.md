@@ -22,7 +22,7 @@ A surface is tested whole, in the running app, not only the lines that changed.
 2. Else start the app the project's own way (a project skill that launches it, else its `package.json` scripts or equivalent).
 3. Else stop and ask the user for a URL.
 
-Use the browser the user's own rules name for this session; when they name none, ask once.
+Use the browser the user's own rules name for this session. With none named, use the session's one browser tool; with several, ask once which.
 
 ## Keep it in the browser
 
@@ -90,4 +90,4 @@ Each run stands alone: a new page, no comparison with an earlier run. Running it
 
 ## Hand-over
 
-End the turn only at the hand-over, or to ask about something the layer cannot hold. Do not stop partway to report progress, to announce the next Stunt, or to ask whether to go on: status notes go in the same message as your next tool call. When the list is done and the page published, give the link and one line: tick the Breaks to fix, copy the Fix Brief, paste it to run `/crazy-prototype`. Close any app you started and every runner's browser context, then end the turn. Do not commit.
+The run is done when every Stunt on the list has ended as a Break or a Held and the page is published; the one other stop is a question about something the layer cannot hold. Then give the link and one line: tick the Breaks to fix, copy the Fix Brief, paste it to run `/crazy-prototype`. Close any app you started and every runner's browser context, then end the turn. Do not commit.

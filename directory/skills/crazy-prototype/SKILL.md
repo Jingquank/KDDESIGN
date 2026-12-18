@@ -35,7 +35,7 @@ If `grilling` is in your skill list, run it with the Skill tool (plus `domain-mo
 - Walk every open branch of the Brief until nothing is left to decide.
 - For grill-with-docs, also write each settled term into the project's `CONTEXT.md` as you go (term, one-line definition, words to avoid).
 
-Either way, every grill question goes through `AskUserQuestion`, strictly one per call: that is the user's standing rule. The grill ends when the user confirms shared understanding.
+Either way, every grill question goes through `AskUserQuestion`, one per call, so each answer can shape the next question. The grill ends when the user confirms shared understanding.
 
 On skip, build from the prompt as it is. Only when the prompt gives no context at all, ask the user to describe what they want first.
 

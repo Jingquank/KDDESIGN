@@ -19,7 +19,7 @@ One run turns the evidence a project has collected into a **Design Lessons Revie
 
 The run stops for the user at two points only: when the rules file cannot be resolved to one file (step 1), and the hand-over. Without an answer to the hand-over, no rule changes; the run only records its date (step 5).
 
-Every other end of turn leaves the run half done: a chained run then never hands over, and a page published from only the first `files` map is missing stills. So do not end the turn to report after reading the Deltas, after `build.py` passes, after the first of several publishes, or after Record. A status note is welcome, in the same message as the next tool call.
+The run is done at the hand-over, with every `files` map published and the run recorded: a chained run that ends earlier never hands over, and a page published from only the first map is missing stills.
 
 **Arguments**, all optional, in `$ARGUMENTS`:
 

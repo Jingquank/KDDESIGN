@@ -26,11 +26,12 @@ is **scene data**. The Artifact is the only store: nothing is written into the t
 - **Scene data**: `scene.json` and `acts/<key>.json` in the **film folder**; [SCENE.md](SCENE.md)
   defines every field.
 
-The engine, player, build, checker and tools in [engine/](engine/) and [tools/](tools/) are fixed.
-**Run them as they are; never edit them.** A run writes scene data and assets only. A component the
-fields cannot express goes through the extension point (SCENE.md, Extending), never a patch.
-[LESSONS.md](LESSONS.md) holds the defaults that keep in-between frames sound; read it before
-step 5.
+The engine, player, build, checker and tools in [engine/](engine/) and [tools/](tools/) are fixed:
+a run writes scene data and assets only. Every film plays on the same engine, and `Findings: 0`
+means something only when the unmodified checker printed it, so a finding is fixed in the scene
+data. A component the fields cannot express goes through the extension point (SCENE.md,
+Extending). [LESSONS.md](LESSONS.md) holds the defaults that keep in-between frames sound; read it
+before step 5.
 
 The film is made from web pages only: live URLs (production or localhost) and commits of one
 repo. For a native app or a simulator, say it is not supported and stop.
@@ -46,28 +47,23 @@ repo. For a native app or a simulator, say it is not supported and stop.
 
 Paths: `<skill>` is this folder; `<film>` is `<scratchpad>/design-morph/<film-id>/`.
 
-**Keep a checklist** for the whole run, in the task list when the harness has one, otherwise in
-`<film>/.checklist.md`: one line per step below, then one line per open finding and per visual
-problem. **Do not stop, hand over, or publish a hand-over version while any line is open**, except
-review items the rule in step 9 leaves open, which go to the hand-over by name. These
-are the early stops to avoid by name:
+**Done** is four checks, all passed: `check.mjs` prints `Findings: 0` (step 8), the text check
+returns nothing, the review has ended by its rule (step 9), and the film plays at its link
+(step 10). Keep one checklist for the run, in the task list when the harness has one, otherwise in
+`<film>/.checklist.md`: a line per step, per open finding and per visual problem. A film handed
+over with a line open ships a flaw its maker knew about, so the only lines that reach the
+hand-over open are the review items step 9's rule leaves, each by name.
 
-- handing over with "a few small overlaps remain" or "the rest is minor";
-- skipping the visual pass because the checker is clean;
-- skipping the text check or the fresh-eye review because the sheets look fine to you;
-- a fourth review round, or a new reviewer for a re-review (each new reviewer samples new frames);
-- silencing a real collision with `ok`, `clipOk`, `snapOk`, `driftOk` or `iconOk` (those are for what the
-  design intends, each with a reason in a comment);
-- editing anything in `engine/` or `tools/` to make a finding go away;
-- ending the turn on a status note or asking "shall I keep fixing?" in the middle of the loop.
+Each check sees what the others cannot, so one passing never stands in for another: the checker
+reads geometry, the text check reads strings against their boxes, and the reviewer reads the
+frames without your reasons. `ok`, `clipOk`, `snapOk`, `driftOk` and `iconOk` are for what the
+design intends, each with its reason in a comment; set on a real collision, they hide it from
+every later run.
 
-The stops this run does want: a request for a native app (say so and stop); a Pair you cannot
-decide between two plausible matches (ask, step 5); the end of the review by the rule in step 9;
-a missing ffmpeg (step 12). Everywhere else, put status notes in the same message as the next
-tool call and carry on.
-
-A finding you cannot fix after three different attempts is not a stop either: change the
-choreography (a waypoint, a later window, fade in place) or ask the user about that one Pair.
+The run stops for the user at four points: a request for a native app, a Pair with two plausible
+matches (step 5), the end of the review (step 9), and a missing ffmpeg (step 12). A finding that
+survives three different fixes calls for a change of choreography (a waypoint, a later window, a
+fade in place) or a question about that one Pair.
 
 ## 1. Read the project
 
@@ -83,8 +79,8 @@ Look up, do not ask. From the after-project (the repo, or the code behind the af
   `390 × 844` phone unless the project names other sizes.
 - **Language**: the product's default locale. Captions are in it and English; English only when
   the product is English.
-- **Browser**: the user's own instructions say which browser to use and when to ask. Follow them;
-  never assume one.
+- **Browser**: the one the user's own instructions name. With none named, the session's one
+  browser tool; with several, ask once which.
 
 Completion: every item is a value or "none", written into `scene.json`'s `stage`, `langs` and `theme`.
 
