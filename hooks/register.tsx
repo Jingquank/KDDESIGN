@@ -1132,6 +1132,9 @@ export const register: Register = on => {
       park($, parkedText(v, await $.clock.now()))
       return next(e)
     }
+    // Before Claude Code 2.1.323 every mod shared one drawing in the band, so another mod's row
+    // came back here and the Nudge parked under it. Since then each mod has a row of its own and
+    // this is always the engine's (ADR 0053).
     const beneath = await next(e)
     if ((beneath as { type?: string }).type !== 'engine') {
       park($, parkedText(v, await $.clock.now()))

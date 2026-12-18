@@ -55,26 +55,6 @@ test('a survey holds the band, so the Nudge draws nothing of its own', async ($,
   await ui.unmount()
 })
 
-test('another band beneath: the Nudge parks in the status line instead of drawing', async ($, on) => {
-  on('state.get', () => ({ value: { value: OFFER, version: 1 } }))
-  on('clock.now', () => ({ value: 1_000 }))
-  on('ui.render', ($, e) => {
-    const { Text } = $.ui.resolve(e)
-    return <Text>Heads up · something else</Text>
-  })
-  const lines: unknown[] = []
-  on('ui.status', (_, e) => {
-    lines.push(e)
-    return { value: undefined }
-  })
-  const ui = await $.ui.mount(band(80))
-  expect(await ui.find({ type: 'Text', text: /Heads up/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /H O L D/ })).toBeUndefined()
-  expect(JSON.stringify(lines)).toContain('┌ HOLD ┘')
-  expect(JSON.stringify(lines)).toContain('刚 push：结账页 3 个改动')
-  await ui.unmount()
-})
-
 const RUNNING: View = {
   kind: 'running',
   skill: 'delta',
