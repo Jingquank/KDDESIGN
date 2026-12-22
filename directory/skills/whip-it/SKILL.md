@@ -9,6 +9,8 @@ argument-hint: "[file | path | surface]"
 
 Hold the UI changes against the fifteen rules below and fix what breaks them, then and there. Do not ask first: the run keeps a snapshot, so every fix can be undone without touching the user's own work.
 
+Before the first edit, say in a sentence or two which files are in scope and what you will hold them against, and go on without waiting for an answer: the user sees a wrong scope before the fixes land. Say so again, beside your next tool call, when the scope changes or checkers start.
+
 ## Scope
 
 - **With an argument** (`$ARGUMENTS`): only the files, path or surface it names.
@@ -24,7 +26,7 @@ Read code, and any screenshot of a surface in scope the conversation already hol
 
 With 20 or more changed files in scope, split the reading across **checkers**: up to 4 read-only subagents of 5 to 10 files each, a surface's files kept together. Fixes stay with you, since two agents editing one file undo each other's work.
 
-Start every checker in one message with the Agent tool. Its brief, word for word: its files and the hunks the changes made in them, the sections "Why models make slop" and "The rules", and the two paragraphs from "Fix only the elements". A checker edits nothing, may read any file to find what rules 2, 12 and 14 compare against, and answers per violation with file and line, the element, the rule number, what breaks it, whether the element is new or older, and the fix it would make. Check each answer against the code before you fix it. Rule 2 across batches is yours: two new controls in different batches that do the same job.
+Start every checker in one message with the Agent tool. Its brief, word for word: its files and the hunks the changes made in them, the sections "Why models make slop" and "The rules", and the two paragraphs from "Fix only the elements". A checker edits nothing, may read any file to find what rules 2, 12 and 14 compare against, and answers per violation with file and line, the element, the rule number, what breaks it, whether the element is new or older, and the fix it would make. Checkers run in the background, so starting them does not end the turn: wait until every one has answered, or its files go unchecked. Check each answer against the code before you fix it. Rule 2 across batches is yours: two new controls in different batches that do the same job.
 
 Fewer than 20 files, or no Agent tool: read them yourself.
 

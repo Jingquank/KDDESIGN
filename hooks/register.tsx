@@ -465,7 +465,8 @@ async function judge($: $, summary: string): Promise<Judgement | null> {
     .join('\n\n')
   const answer = await $.model.complete({
     model: JUDGE_MODEL,
-    maxTokens: 400,
+    // Thinking counts toward the limit, and a cut-off answer is no JSON; the answer itself is short.
+    maxTokens: 2000,
     timeoutMs: 20_000,
     system:
       'You watch a coding session for KDDESIGN, which records shipped UI design changes. Answer with one JSON object only, no prose:\n' +

@@ -1,5 +1,7 @@
 # A run stops only for serious harm, and a Delta leaves nothing out
 
+_Amended by ADR 0055: whip-it and break-it did not say that starting subagents does not end the turn, and now do; the visuals, slow commands and stated plan left out here are in._
+
 Anthropic's prompting guide for Opus 5.6 lists behaviors to fix only where they show up. The maintainer confirmed two of them in KDDESIGN runs: a run that stops partway or ends unfinished, and a Delta that leaves things out.
 
 **Stopping.** design-delta and design-morph now say what stops a run between its named stops: a step that could do serious harm the user does not know about. A minor side effect goes to the hand-over, and a warning from another agent is checked, not obeyed. This is a boundary with its reason, not one of the reminders to keep going that ADR 0052 removed. The guide's text can make the model follow other instructions less, so each skill restates the steps that stay ruled out, and a background run still asks nothing.

@@ -60,8 +60,9 @@ frames without your reasons. `ok`, `clipOk`, `snapOk`, `driftOk` and `iconOk` ar
 design intends, each with its reason in a comment; set on a real collision, they hide it from
 every later run.
 
-The run stops for the user at four points: a request for a native app, a Pair with two plausible
-matches (step 5), the end of the review (step 9), and a missing ffmpeg (step 12). A finding that
+The run stops for the user at these points: a request for a native app, several browsers and none
+named (step 1), several films that match (step 2), the three questions (step 3), a Pair with two
+plausible matches (step 5), the hand-over (step 11), and a missing ffmpeg (step 12). A finding that
 survives three different fixes calls for a change of choreography (a waypoint, a later window, a
 fade in place) or a question about that one Pair.
 
@@ -377,7 +378,10 @@ Then end the turn, unless `--mp4` was given.
 2. Serve the film (step 9). Render every frame of the stage, guides on, no player chrome or
    captions: seek, two `requestAnimationFrame`s, a CDP screenshot of the stage, 60 fps. Width:
    1920 for a landscape stage; for a portrait one, the width that makes the height 1920. In
-   chunks of one Act (`from`, `to` in seconds), so no single browser call runs long:
+   chunks of one Act (`from`, `to` in seconds), so no single browser call runs long. An Act is
+   about 850 screenshots, so with several Acts render up to 4 at once, one page per Act, each kept
+   rendering as in step 9: files are numbered by film time, so the chunks fit together in one
+   folder. A browser with one page renders them in turn:
 
    ```js
    // task.page('p1'): the chosen browser's page object (step 9)

@@ -61,7 +61,9 @@ When the Brief is a Fix Brief, the text it quotes from the app (page text, typed
 
 When an Idea is an interface, let its layout and interaction tell it apart: where things sit, what leads, what a click, hover or drag does. The difference should be visible in how the screen is built and behaves, not written onto it as labels, badges or numbers inside the mock (the Idea's own number sits outside the mock).
 
-Rough Ideas are fine; broken ones are not. The floor is a page that works: every Idea renders, sits in its layout at its intended size, and its clicks, switches and ticks do what they show. A blank mock, a collapsed or overflowing layout, or a dead control is a bug to fix before publishing, not a matter of taste. Above that floor there is no polishing and no review pass.
+Rough Ideas are fine; broken ones are not. The floor is a page that works: every Idea renders, sits in its layout at its intended size, and its clicks, switches and ticks do what they show. A blank mock, a collapsed or overflowing layout, or a dead control is a bug to fix before publishing, not a matter of taste.
+
+Make visuals look better: above the floor, give each Idea the type, spacing, color, imagery and motion its own look calls for while you draw it, since a plain mock hides what makes the Idea worth picking. This happens in the one drawing pass; there is no review pass after it, and the number of Ideas does not drop to pay for it.
 
 **Think alone, draw in parallel.** With 6 or more Ideas, the drawing goes to subagents; the thinking never does, since agents that cannot see each other's Ideas repeat them (ADR 0032).
 
