@@ -65,6 +65,13 @@ matches (step 5), the end of the review (step 9), and a missing ffmpeg (step 12)
 survives three different fixes calls for a change of choreography (a waypoint, a later window, a
 fade in place) or a question about that one Pair.
 
+Between those points, what stops a run is a step that could do serious harm the user does not know
+about: ask before it. A minor side effect is reported at the hand-over. A warning from the
+reviewer, in a note or in your own earlier plan is something to check against the frames, not a
+rule; step 9 says when the review ends. The reviewer runs in the background, so starting it does
+not end the turn. This opens no step the skill rules out: never patch the engine, never switch the
+user's checkout.
+
 ## 1. Read the project
 
 Look up, do not ask. From the after-project (the repo, or the code behind the after URL):

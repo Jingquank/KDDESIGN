@@ -70,7 +70,7 @@ Header (title, scope line, counts that filter by New or Fix), a Change index, on
 
 ## The Delta
 
-`<folder>.md` in the project's **Deltas folder** (below), written at hand-over. It is the only part of a run meant for git, and it is text only: no images. The pictures live in the page; the commits rebuild either state at any time. Like an exemplar recording a shipped pull request, it keeps what a future agent or designer needs to repeat a decision or avoid a mistake. A worked example from a real run is kept on this machine only, in `evals/private/delta-sample.md` (gitignored).
+`<folder>.md` in the project's **Deltas folder** (below), written at hand-over. It is the only part of a run meant for git, and it is text only: no images. The pictures live in the page; the commits rebuild either state at any time. Like an exemplar recording a shipped pull request, it keeps what a future agent or designer needs to repeat a decision or avoid a mistake. Whoever reads it later will not reopen the diff or the transcripts, so a decision, value, reason or source left out is lost to them: keep each line tight, but set no target length and never shorten a Delta by leaving a point out. A worked example from a real run is kept on this machine only, in `evals/private/delta-sample.md` (gitignored).
 
 ```markdown
 # Checkout Polish
@@ -93,8 +93,8 @@ Evidence: 0617e06 redesign checkout · src/checkout/PayButton.tsx · Page: c1
 - 5e0816d · src/utils/lazy.ts: Performance only; nothing visible changes.
 ```
 
-- **Decision** is the Change's `desc` as it stands. **Before → After** names the visible difference, with the values that changed when the diff has them (sizes, tokens, copy).
-- **Why**, **Repeat** and **Avoid** each end with their source in brackets: `(conversation <date> · <session>)` with the first 8 characters of the transcript's session id, or `(commit <sha>)`. A line sourced to a conversation quotes the user's own words, in their language, before the source. With no source the line is `—`. Never infer a reason, a lesson or a rule the sources do not state.
+- **Decision** is the Change's `desc` as it stands. **Before → After** names every visible difference in the Change, with every value the diff changed for it (sizes, tokens, copy).
+- **Why**, **Repeat** and **Avoid** each end with their source in brackets: `(conversation <date> · <session>)` with the first 8 characters of the transcript's session id, or `(commit <sha>)`. A line sourced to a conversation quotes the user's own words, in their language, before the source. When several sources bear on a line, it gives each point with its own source. With no source the line is `—`. Never infer a reason, a lesson or a rule the sources do not state.
 - **Rule candidate** appears only when Repeat or Avoid has a source. It names a stable id (`rule/<kebab-slug>`), one observable sentence, and `Pending`. Promoting it into the project's design rules is the user's call, made in a `/design-lessons` Design Lessons Review; the Delta never edits them, and a candidate that is already a Rule is not proposed again.
 - **Breaks** appears when the project has design rules (SKILL.md step 1) and the After of this Change does what a Rule's sentence forbids within its Scope and outside its Exceptions: the rule's id, what breaks it, and the source. One line per broken Rule; a Change that follows every Rule gets no line. `/design-lessons` re-reviews a Rule broken twice.
 - **Evidence** lists the commits with subjects, the files, `live` links when they exist, and the Change's id on the page (the header's Page link).
